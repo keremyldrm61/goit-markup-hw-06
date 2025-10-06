@@ -1,0 +1,1420 @@
+/* Resetting Global Styles */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    color: #434455;
+    background-color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    white-space: nowrap;
+    clip-path: inset(100%);
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}
+
+/* Temel Konteyner Stilleri (Mobil Öncelikli - 320 piksel) */
+.container {
+    max-width: 320px;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section {
+    /* Mobile default padding */
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+
+/* Header */
+.page-header {
+    border-bottom: 1px solid #E7E9FC;
+    box-shadow: 0px 2px 1px rgba(46, 47, 66, 0.08),
+        0px 1px 1px rgba(46, 47, 66, 0.16),
+        0px 1px 6px rgba(46, 47, 66, 0.08);
+}
+
+.page-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Mobile header yüksekliği */
+    height: 56px;
+}
+
+.logo-link {
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.166;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #2E2F42;
+    display: flex;
+    align-items: center;
+}
+
+.logo-web {
+    color: #4D5AE5;
+}
+
+.logo-studio {
+    color: #2E2F42;
+}
+
+.menu-nav,
+.address-info {
+    /* Varsayılan olarak mobil cihazlarda gizlemek için */
+    display: none;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-open-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.mobile-menu-icon {
+    fill: #2F2F37;
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFFFFF;
+    z-index: 999;
+    transform: translateX(100%);
+    /* Hidden by default */
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    /* Use flex to align content */
+    flex-direction: column;
+    justify-content: space-between;
+    /* Distribute content vertically */
+    padding: 80px 16px 40px 16px;
+    /* Adjust padding for content */
+}
+
+.mobile-menu-overlay.is-open {
+    transform: translateX(0);
+    /* Visible when open */
+}
+
+.mobile-menu-container {
+    display: flex;
+    flex-direction: column;
+    /* Konteynerin üst katmanı doldurduğundan emin olmak için */
+    height: 100%;
+}
+
+.mobile-menu-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #E7E9FC;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition:
+        background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+        border 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-close-btn:hover,
+.mobile-menu-close-btn:focus {
+    background-color: #404BBF;
+    border: none;
+}
+
+.mobile-menu-close-icon {
+    fill: #2E2F42;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-close-btn:hover .mobile-menu-close-icon,
+.mobile-menu-close-btn:focus .mobile-menu-close-icon {
+    fill: #FFFFFF;
+}
+
+.mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-bottom: auto;
+    /* Push address and social to bottom */
+}
+
+.mobile-nav-link {
+    color: #2E2F42;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.11;
+    letter-spacing: 0.02em;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus {
+    color: #404BBF;
+}
+
+.mobile-nav-link.current {
+    color: #404BBF;
+}
+
+.mobile-address-info {
+    font-style: normal;
+    margin-top: 40px;
+    /* Space between nav and address */
+}
+
+.mobile-address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.mobile-address-link {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #434455;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-address-link.phone {
+    color: #4D5AE5;
+    font-size: 36px;
+    /* Larger for mobile */
+    line-height: 1.11;
+}
+
+.mobile-address-link:hover,
+.mobile-address-link:focus {
+    color: #4D5AE5;
+}
+
+.mobile-social-links-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 48px;
+    /* Space between address and social */
+}
+
+.mobile-social-links-item {
+    width: 40px;
+    height: 40px;
+}
+
+.mobile-social-links-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #4D5AE5;
+    border-radius: 50%;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-social-links-link:hover,
+.mobile-social-links-link:focus {
+    background-color: #404BBF;
+}
+
+.mobile-social-links-icon {
+    fill: #F4F4FD;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #2E2F42;
+    text-align: center;
+    /* Mobile default padding */
+    padding: 72px 52px;
+    /* Mobile hero image */
+    background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url("../images/group-people-working-website-template.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Daha yüksek piksel yoğunlukları için responsive background-image */
+@media (min-resolution: 192dpi) {
+    .hero {
+        background-color: #2E2F42;
+        text-align: center;
+        /* Mobile default padding */
+        padding: 72px 52px;
+        /* Mobile hero image */
+        background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url("../images/group-people-working-website-template@2x.jpg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+.hero-title {
+    color: #FFFFFF;
+    font-weight: 700;
+    /* Mobillerde hero başlığı için yazı tipi boyutu */
+    font-size: 36px;
+    line-height: 1.11;
+    letter-spacing: 0.02em;
+    text-align: center;
+    /* Mobil versiyon için hero başlığı maksimum genişlik */
+    max-width: 216px;
+    margin: 0 auto;
+}
+
+.btn {
+    margin-top: 16px;
+    padding: 16px 32px;
+    background-color: #4D5AE5;
+    color: #FFFFFF;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    /* Figma'daki gölge */
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: #404BBF;
+}
+
+/* Features Section */
+.features-list {
+    display: flex;
+    flex-direction: column;
+    /* Stack on mobile */
+    gap: 72px;
+    /* Mobile default gap */
+}
+
+.features-item {
+    flex-basis: 100%;
+    /* Full width on mobile */
+}
+
+.features-icon-container {
+    display: none;
+    /* Hide icons on mobile by default */
+}
+
+.features-title {
+    color: #2E2F42;
+    font-weight: 700;
+    /* Mobile default font weight */
+    font-size: 36px;
+    /* Mobile default font size */
+    line-height: 1.11;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+    text-align: center;
+    /* Center on mobile */
+}
+
+.features-text {
+    color: #434455;
+    font-weight: 500;
+    /* Mobile default font weight */
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+/* Team Section */
+.team {
+    background-color: #F4F4FD;
+}
+
+.section-title {
+    color: #2E2F42;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.11;
+    text-align: center;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+    margin-bottom: 72px;
+}
+
+.team-list {
+    display: flex;
+    flex-direction: column;
+    /* Stack on mobile */
+    gap: 72px;
+    /* Mobile default gap */
+}
+
+.team-item {
+    background-color: #FFFFFF;
+    text-align: center;
+    border-radius: 0px 0px 4px 4px;
+    box-shadow:
+        0px 1px 6px rgba(46, 47, 66, 0.08),
+        0px 1px 1px rgba(46, 47, 66, 0.16),
+        0px 2px 1px rgba(46, 47, 66, 0.08);
+}
+
+.team-card-content {
+    padding: 32px 0;
+}
+
+.team-name {
+    color: #2E2F42;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+.team-role {
+    color: #434455;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+.social-links-list {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.social-links-item {
+    width: 40px;
+    height: 40px;
+}
+
+.social-links-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #4D5AE5;
+    border-radius: 50%;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-links-link:hover,
+.social-links-link:focus {
+    background-color: #404BBF;
+}
+
+.social-links-icon {
+    fill: #F4F4FD;
+}
+
+/* Portfolio Section */
+.portfolio-list {
+    display: flex;
+    flex-direction: column;
+    /* Stack on mobile */
+    gap: 48px;
+    /* Mobile default gap */
+}
+
+.portfolio-item {
+    background-color: #FFFFFF;
+    flex-basis: 100%;
+    /* Full width on mobile */
+    transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-item:hover {
+    box-shadow:
+        0px 1px 6px rgba(46, 47, 66, 0.08),
+        0px 1px 1px rgba(46, 47, 66, 0.16),
+        0px 2px 1px rgba(46, 47, 66, 0.08);
+}
+
+.portfolio-thumb {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #4D5AE5;
+    color: #F4F4FD;
+    padding: 40px 32px;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    transform: translateY(100%);
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    transform: translateY(0);
+}
+
+.portfolio-content {
+    padding: 32px 16px;
+    border: 1px solid #E7E9FC;
+    border-top: none;
+}
+
+.portfolio-title {
+    color: #2E2F42;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+.portfolio-category {
+    color: #434455;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+/* Footer */
+.footer {
+    background-color: #2E2F42;
+    padding: 96px 0;
+    /* Mobile default padding */
+}
+
+.footer-container {
+    display: flex;
+    /* Stack on mobile */
+    flex-direction: column;
+    /* Center items on mobile */
+    align-items: center;
+    /* Mobile default gap */
+    gap: 72px;
+}
+
+.footer-logo-text-wrapper {
+    /* Mobil cihazlarda metni ortalamak için */
+    text-align: center;
+}
+
+.footer-logo-text-wrapper .logo-link {
+    justify-content: center;
+}
+
+.footer-logo .logo-studio-footer {
+    color: #F4F4FD;
+}
+
+.footer-text {
+    color: #F4F4FD;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    max-width: 264px;
+    margin-top: 16px;
+}
+
+.footer-social {
+    text-align: center;
+    /* Center text on mobile */
+}
+
+.footer-social-text {
+    color: #FFFFFF;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+}
+
+.footer .social-links-list {
+    justify-content: center;
+    /* Center social links on mobile */
+}
+
+.footer .social-links-link:hover,
+.footer .social-links-link:focus {
+    background-color: #31D0AA;
+}
+
+.footer-subscribe {
+    width: 100%;
+    /* Full width on mobile */
+    text-align: center;
+    /* Center text on mobile */
+}
+
+.footer-subscribe-text {
+    color: #FFFFFF;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+}
+
+.subscribe-form {
+    display: flex;
+    flex-direction: column;
+    /* Stack on mobile */
+    align-items: center;
+    /* Center form elements on mobile */
+    gap: 16px;
+    /* Mobile default gap */
+}
+
+.subscribe-input {
+    width: 290px;
+    /* Adjust width for mobile */
+    height: 40px;
+    padding: 8px 16px;
+    border: 1px solid #FFFFFF;
+    border-radius: 4px;
+    background-color: transparent;
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 0.04em;
+    filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.15));
+    outline: none;
+    transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subscribe-input::placeholder {
+    color: #FFFFFF;
+}
+
+.subscribe-input:focus {
+    border-color: #4D5AE5;
+}
+
+.subscribe-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 24px;
+    min-width: 165px;
+    height: 40px;
+}
+
+.subscribe-icon {
+    fill: #FFFFFF;
+}
+
+/* Modal Backdrop ve Modal Pencere */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(46, 47, 66, 0.4);
+    display: none;
+    /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    /* Hidden for transition */
+    visibility: hidden;
+    /* Hidden for transition */
+    pointer-events: none;
+    /* Disable interaction when hidden */
+    transition:
+        opacity 250ms cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-backdrop.is-open {
+    display: flex;
+    /* Show when open */
+    opacity: 1;
+    /* Visible */
+    visibility: visible;
+    /* Visible */
+    pointer-events: auto;
+    /* Enable interaction */
+}
+
+.modal-window {
+    position: relative;
+    width: 290px;
+    /* Mobile modal width */
+    min-height: 584px;
+    background-color: #FCFCFC;
+    box-shadow:
+        0px 2px 1px rgba(0, 0, 0, 0.2),
+        0px 1px 3px rgba(0, 0, 0, 0.12),
+        0px 1px 1px rgba(0, 0, 0, 0.14);
+    border-radius: 4px;
+    padding: 72px 16px 24px 16px;
+    /* Adjust padding for mobile */
+    transform: scale(0.8);
+    /* Start smaller for animation */
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-backdrop.is-open .modal-window {
+    transform: scale(1);
+    /* Scale to full size when open */
+}
+
+/* Kapatma Butonu */
+.modal-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #E7E9FC;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition:
+        background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+        border 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus {
+    background-color: #404BBF;
+    border: none;
+}
+
+.modal-close-icon {
+    fill: #2E2F42;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-close-btn:hover .modal-close-icon,
+.modal-close-btn:focus .modal-close-icon {
+    fill: #FFFFFF;
+}
+
+/* Modal Başlığı */
+.modal-title {
+    color: #2E2F42;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.modal-form-field {
+    margin-bottom: 8px;
+}
+
+.modal-form-field.comment-field {
+    margin-bottom: 16px;
+}
+
+.modal-form-field.checkbox-field {
+    margin-bottom: 24px;
+}
+
+.modal-label {
+    display: block;
+    color: #8E8F99;
+    font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.modal-input-wrap {
+    position: relative;
+}
+
+.modal-input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid rgba(46, 47, 66, 0.4);
+    border-radius: 4px;
+    background-color: transparent;
+    padding-left: 38px;
+    outline: none;
+    transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-input:focus {
+    border-color: #4D5AE5;
+}
+
+.modal-input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #2E2F42;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-input:focus+.modal-input-icon {
+    fill: #4D5AE5;
+}
+
+/* Textarea */
+.modal-textarea {
+    width: 100%;
+    height: 120px;
+    border: 1px solid rgba(46, 47, 66, 0.4);
+    border-radius: 4px;
+    background-color: transparent;
+    padding: 8px 16px;
+    font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.04em;
+    color: rgba(46, 47, 66, 0.4);
+    resize: none;
+    outline: none;
+    transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-textarea:focus {
+    border-color: #4D5AE5;
+}
+
+/* Onay kutusunu gizlemek için */
+.modal-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.modal-checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.04em;
+    color: #8E8F99;
+}
+
+/* Özel Onay Kutusu */
+.custom-checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(46, 47, 66, 0.4);
+    border-radius: 2px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition:
+        background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tik işareti başlangıçta gizli olması için */
+.custom-checkbox-icon {
+    fill: transparent;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Onay verildiğinde kutu arka planı ve tik görünmesi için */
+.modal-checkbox:checked+.modal-checkbox-label .custom-checkbox {
+    background-color: #404BBF;
+    border-color: #404BBF;
+}
+
+/* Tik işaretini görünür yapmak için */
+.modal-checkbox:checked+.modal-checkbox-label .custom-checkbox .custom-checkbox-icon {
+    fill: #F4F4FD;
+}
+
+/* Gizlilik politikası linki */
+.privacy-policy-link {
+    color: #4D5AE5;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+/* Gönder Butonu */
+.modal-submit-btn {
+    display: block;
+    margin: 0 auto;
+    min-width: 169px;
+    height: 56px;
+}
+
+/* Tablet Styles (min-width: 768px) */
+@media screen and (min-width: 768px) {
+    .container {
+        max-width: 768px;
+    }
+
+    .section {
+        padding-top: 96px;
+        padding-bottom: 96px;
+    }
+
+    /* Header */
+    .page-header-container {
+        /* Tablet header yüksekliği */
+        height: 72px;
+    }
+
+    .logo-link {
+        /* Tablet kenar boşluğunu ayarlamak için */
+        margin-right: 120px;
+    }
+
+    .menu-nav {
+        /* Tablette göstermek için */
+        display: flex;
+    }
+
+    .nav-list {
+        display: flex;
+        gap: 40px;
+    }
+
+    .nav-link {
+        color: #2E2F42;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        /* Tabletteki padding */
+        padding: 24px 0;
+        /* padding'in uygulanması için */
+        display: block;
+        /* ::after için konumlandırma */
+        position: relative;
+        transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #404BBF;
+    }
+
+    .nav-link.current {
+        color: #404BBF;
+    }
+
+    .nav-link.current::after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 4px;
+        background-color: #404BBF;
+        border-radius: 2px;
+        position: absolute;
+        /* Border-bottom'un üzerine gelmesi için */
+        bottom: -1px;
+        left: 0;
+    }
+
+    .address-info {
+        /* Tablette göstermek için */
+        display: block;
+        /* address etiketinin varsayılan italik stilini kaldırmak için */
+        font-style: normal;
+        /* Navigasyon ve adres arasındaki boşluğu otomatik ayarlamak için*/
+        margin: auto;
+    }
+
+    .address-list {
+        /* Tablette sütun halinde ayarlamak için */
+        flex-direction: column;
+        /* Tablet adresteki margin ayarları */
+        margin: 12px 16px 16px 122px;
+    }
+
+    .address-link {
+        color: #434455;
+        font-weight: 400;
+        /* Tablet için yazı tipi boyutu */
+        font-size: 12px;
+        line-height: 1.16;
+        letter-spacing: 0.02em;
+        transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .address-link:hover,
+    .address-link:focus {
+        color: #404BBF;
+    }
+
+    /* Tabletlerde mobil menü düğmesini gizlemek için */
+    .mobile-menu-open-btn {
+        display: none;
+    }
+
+    /* Hero Section */
+    .hero {
+        background-color: #2E2F42;
+        text-align: center;
+        /* Tablet varsayılan padding */
+        padding: 112px 136px 204px;
+        /* Tablet hero image */
+        background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url("../images/group-people-working-website-template.jpg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        max-width: 768px;
+        margin: 0 auto;
+    }
+
+    @media (min-resolution: 192dpi) {
+        .hero {
+            background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url("../images/group-people-working-website-template@2x.jpg");
+        }
+    }
+
+    .hero-title {
+        /* Tablet hero title yazı tipi büyüklüğü */
+        font-size: 56px;
+        line-height: 1.07;
+        /* Tablet hero title maksimum genişliği */
+        max-width: 496px;
+    }
+
+    /* Features Section */
+    .features-list {
+        /* Tablette satır halinde düzenlemek için */
+        flex-direction: row;
+        flex-wrap: wrap;
+        /* Tablette boşluğu ayarlamak için */
+        gap: 72px 24px;
+    }
+
+    .features-item {
+        /* Tablette iki sütun şeklinde ayarlamak için */
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    .features-icon-container {
+        /* Tabletlerde ikonları gizlemek için */
+        display: none;
+    }
+
+    .features-title {
+        /* Tabletlerde feature başlıklarını sola hizalamak için */
+        text-align: left;
+    }
+
+    /* Team Section */
+    .team-list {
+        /* Tabletlerde satır halinde düzenlemek için */
+        flex-direction: row;
+        flex-wrap: wrap;
+        /* Tabletlerde boşluğu ayarlamak için */
+        gap: 64px 24px;
+        /* Tabletlerde öğeleri ortalamak için */
+        justify-content: center;
+    }
+
+    .team-item {
+        /* Tablette iki sütun şeklinde ayarlamak için */
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    /* Portfolio Section */
+    .portfolio-list {
+        /* Tabletlerde satır halinde düzenle yapmak için */
+        flex-direction: row;
+        flex-wrap: wrap;
+        /* Tabletlerde boşluğu ayarlamak için */
+        gap: 72px 24px;
+    }
+
+    .portfolio-item {
+        /* Tabletlerde iki sütun şeklinde ayarlamak için */
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: row;
+        /* Arrange in row on tablet */
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        /* Align to start on tablet */
+        align-items: baseline;
+        gap: 72px 24px;
+        /* Adjust gap for tablet */
+        padding-left: 108px;
+        /* Adjust padding for tablet */
+    }
+
+    .footer-logo-text-wrapper {
+        /* Align left on tablet */
+        text-align: left;
+        /* Reset margin */
+        margin-right: 0;
+    }
+
+    .footer-logo-text-wrapper .logo-link {
+        justify-content: flex-start;
+    }
+
+    .footer-social {
+        text-align: left;
+        /* Align left on tablet */
+    }
+
+    .footer-subscribe {
+        width: auto;
+        /* Reset width */
+        text-align: left;
+        /* Align left on tablet */
+    }
+
+    .subscribe-form {
+        flex-direction: row;
+        /* Arrange in row on tablet */
+        gap: 24px;
+    }
+
+    .subscribe-input {
+        width: 264px;
+        /* Adjust width for tablet */
+    }
+
+    /* Modal Window */
+    .modal-window {
+        width: 408px;
+        /* Tablet modal width */
+        padding: 72px 24px 24px 24px;
+        /* Adjust padding for tablet */
+    }
+}
+
+/* Desktop Styles (min-width: 1158px) */
+@media screen and (min-width: 1158px) {
+    .container {
+        max-width: 1158px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .section {
+        padding-top: 120px;
+        padding-bottom: 120px;
+    }
+
+    /* Desktop Header */
+    .page-header-container {
+        height: 72px;
+    }
+
+    .logo-link {
+        margin-right: 76px;
+    }
+
+    .menu-nav {
+        display: flex;
+    }
+
+    .nav-list {
+        display: flex;
+        gap: 40px;
+    }
+
+    .nav-link {
+        color: #2E2F42;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        /* Masaüstü modelindeki padding */
+        padding: 24px 0;
+        /* Masaüstü ::after için konumlandırma */
+        display: block;
+        position: relative;
+        transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #404BBF;
+    }
+
+    .nav-link.current {
+        color: #404BBF;
+    }
+
+    .nav-link.current::after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 4px;
+        background-color: #404BBF;
+        border-radius: 2px;
+        position: absolute;
+        /* Border-bottum'un üzerine gelmesi için */
+        bottom: -1px;
+        left: 0;
+    }
+
+    .address-info {
+        /* adderss etiketinin varsayılan italik stilini kaldırmak için */
+        font-style: normal;
+        /* Navigasyon ve adres arasındaki boşluğu otomatik ayarlamak için*/
+        margin-left: auto;
+    }
+
+    .address-list {
+        display: flex;
+        flex-direction: row;
+        /* Masaüstü Figma'daki boşluk */
+        gap: 40px;
+    }
+
+    .address-link {
+        color: #434455;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .address-link:hover,
+    .address-link:focus {
+        color: #404BBF;
+    }
+
+    /* Desktop Hero Section */
+    .hero {
+        background-color: #2E2F42;
+        text-align: center;
+        /* Desktop padding */
+        padding: 188px 0;
+        /* Desktop hero image */
+        background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url("../images/group-people-working-website-template.jpg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    @media (min-resolution: 192dpi) {
+        .hero {
+            background-color: #2E2F42;
+            text-align: center;
+            padding: 188px 0;
+            background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url("../images/group-people-working-website-template@2x.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+    }
+
+    .hero-title {
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 56px;
+        line-height: 1.07;
+        letter-spacing: 0.02em;
+        margin-bottom: 48px;
+        /* Masaüstündeki maksimum genişlik */
+        max-width: 496px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Features Section */
+    .features-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        /* No wrap on desktop */
+        gap: 24px;
+    }
+
+    .features-item {
+        flex-basis: calc((100% - 72px) / 4);
+        /* Four columns on desktop */
+    }
+
+    .features-icon-container {
+        /* Masaüstünde ikonları göstermek için */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #F4F4FD;
+        border: 1px solid #8E8F99;
+        border-radius: 4px;
+        padding: 24px 100px 24px 100px;
+        margin-bottom: 8px;
+    }
+
+    .features-title {
+        /* Başlık için Masaüstü yazı tipi kalınlığı */
+        font-weight: 500;
+        /* Masaüstü yazı tipi boyutu */
+        font-size: 20px;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+
+    .features-text {
+        /* Metin için Masaüstü yazı tipi kalınlığı */
+        font-weight: 400;
+        color: #434455;
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+    }
+
+    /* Team Section */
+    .team-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        /* No wrap on desktop */
+        gap: 24px;
+    }
+
+    .team-item {
+        flex-basis: calc((100% - 72px) / 4);
+        /* Four columns on desktop */
+    }
+
+    /* Portfolio Section */
+    .portfolio-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 48px 24px;
+    }
+
+    .portfolio-item {
+        flex-basis: calc((100% - 48px) / 3);
+        /* Three columns on desktop */
+    }
+
+    /* Footer */
+    .footer {
+        padding: 100px 0;
+    }
+
+    .footer-container {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        /* No wrap on desktop */
+        justify-content: flex-start;
+        gap: 0;
+        /* Reset gap */
+    }
+
+    .footer-logo-text-wrapper {
+        text-align: left;
+        margin-right: 120px;
+    }
+
+    .footer-logo-text-wrapper .logo-link {
+        justify-content: flex-start;
+    }
+
+    .footer-social {
+        text-align: left;
+        margin-right: 80px;
+    }
+
+    .footer-subscribe {
+        width: auto;
+        text-align: left;
+        margin-left: auto;
+    }
+
+    .subscribe-form {
+        flex-direction: row;
+        gap: 24px;
+    }
+
+    .subscribe-input {
+        width: 264px;
+    }
+}
